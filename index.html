@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taghazout Surf & Yoga | Luxury Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,700&family=Kalam:wght@300;400;700&family=Playpen+Sans+Arabic:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+          --gold: #C5A059;
+          --navy: #003366;
+          --sand: #FDFBF7;
+          --bg: var(--sand);
+          --text: var(--navy);
+          --card-bg: rgba(255, 255, 255, 0.5);
+      }
+
+      [data-theme="dark"] {
+          --bg: #0A0A0A;
+          --text: #FDFBF7;
+          --navy: #FDFBF7;
+          --card-bg: rgba(255, 255, 255, 0.05);
+      }
+
+      body {
+          background-color: var(--bg);
+          color: var(--text);
+          font-family: 'Kalam', cursive;
+          cursor: none;
+          overflow: hidden;
+          transition: background-color 0.5s ease, color 0.5s ease;
+      }
+
+      @media (max-width: 768px) {
+          body { cursor: auto; overflow-y: auto !important; touch-action: auto; }
+          #cursor, #cursor-dot { display: none !important; }
+          .swiper-slide { padding: 100px 20px !important; flex-direction: column !important; text-align: center !important; height: auto !important; min-height: 100vh; }
+          .swiper-slide > div { width: 100% !important; margin: 0 !important; }
+          .text-8xl { font-size: 3.5rem !important; line-height: 1.1 !important; }
+          .text-7xl { font-size: 2.8rem !important; line-height: 1.1 !important; }
+          .text-5xl { font-size: 2rem !important; }
+          .px-20 { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+          .floating { width: 70% !important; margin: 40px auto !important; }
+          .controls-ui { bottom: 20px; left: 20px; transform: scale(0.85); transform-origin: bottom left; }
+          .nav-desktop { display: none !important; }
+          .mobile-map-overlay { display: block !important; }
+          #langScreen .grid { grid-template-cols: repeat(2, 1fr) !important; }
+      }
+
+      [lang="ar"] body { font-family: 'Playpen Sans Arabic', cursive; }
+
+      h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+      [lang="ar"] h1, [lang="ar"] h2, [lang="ar"] h3 { font-family: 'Playpen Sans Arabic', cursive; font-weight: 700; }
+
+      .gold-accent { color: var(--gold); }
+      .btn-luxury { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid var(--text); position: relative; overflow: hidden; }
+      .btn-luxury:hover { background: var(--gold); color: white; border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2); }
+
+      .swiper { width: 100%; height: 100vh; }
+      .floating { animation: floating 6s ease-in-out infinite; }
+      @keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+      .active-fade { transition: all 1s cubic-bezier(0.4, 0, 0.2, 1); }
+
+      /* Custom Cursor */
+      #cursor { width: 20px; height: 20px; border: 1px solid var(--text); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.1s ease; mix-blend-mode: difference; }
+      #cursor-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; }
+
+      /* Loader */
+      #loader { position: fixed; inset: 0; background: var(--bg); z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s ease; }
+      .loader-line { width: 200px; height: 1px; background: rgba(197, 160, 89, 0.2); position: relative; overflow: hidden; margin-top: 20px; }
+      .loader-line::after { content: ''; position: absolute; left: -100%; width: 100%; height: 100%; background: var(--gold); animation: load 2s infinite; }
+      @keyframes load { 0% { left: -100%; } 100% { left: 100%; } }
+
+      /* Journal Cards */
+      .journal-card { transition: all 0.5s ease; border-bottom: 1px solid rgba(197, 160, 89, 0.2); padding: 1.5rem 0; }
+      .journal-card:hover { border-bottom-color: var(--gold); padding-left: 1rem; }
+
+      /* Glassmorphism Modal */
+      .glass { background: var(--card-bg); backdrop-filter: blur(10px); }
+
+      /* Controls UI */
+      .controls-ui { position: fixed; bottom: 40px; left: 40px; z-index: 60; display: flex; gap: 15px; align-items: center; }
+      .control-btn { background: var(--card-bg); border: 1px solid rgba(197, 160, 89, 0.3); padding: 8px 15px; border-radius: 20px; font-size: 12px; text-transform: uppercase; tracking-widest; cursor: pointer; transition: all 0.3s; backdrop-blur: 5px; }
+      .control-btn:hover { border-color: var(--gold); color: var(--gold); }
+    </style>
+  </head>
+  <body data-theme="light">
+    <!-- Visual Enhancement Layers -->
+    <div
+      class="fixed inset-0 pointer-events-none z-[8000] opacity-[0.03] mix-blend-overlay"
+      style="
+        background-image: url(&quot;https://grainy-gradients.vercel.app/noise.svg&quot;);
+      "
+    ></div>
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      <div
+        class="blob absolute w-[500px] h-[500px] bg-gold/10 rounded-full blur-[120px] -top-20 -left-20 animate-pulse"
+      ></div>
+      <div
+        class="blob absolute w-[600px] h-[600px] bg-navy/5 rounded-full blur-[150px] -bottom-40 -right-20 animate-bounce"
+        style="animation-duration: 10s"
+      ></div>
+    </div>
+
+    <div id="cursor"></div>
+    <div id="cursor-dot"></div>
+
+    <div id="loader">
+      <h2 class="text-4xl italic gold-accent">Taghazout</h2>
+      <div class="loader-line"></div>
+    </div>
+
+    <!-- Language Selection Screen -->
+    <div
+      id="langScreen"
+      class="fixed inset-0 z-[9000] bg-[var(--bg)] hidden flex-col items-center justify-center p-10 overflow-y-auto transition-opacity duration-800"
+    >
+      <h2 class="text-5xl mb-12 italic gold-accent text-center">
+        Taghazout Surf & Yoga
+      </h2>
+      <p class="mb-10 opacity-50 uppercase tracking-[0.3em] text-sm">
+        Select Your Experience
+      </p>
+      <div
+        class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-5xl w-full"
+      >
+        <button
+          class="lang-option p-6 border border-navy/10 rounded-[30px] hover:border-gold hover:bg-gold/5 transition group flex flex-col items-center gap-4"
+          data-lang="en"
+        >
+          <span class="text-4xl">🇬🇧</span>
+          <span class="font-bold tracking-widest uppercase text-xs"
+            >English</span
+          >
+        </button>
+        <button
+          class="lang-option p-6 border border-navy/10 rounded-[30px] hover:border-gold hover:bg-gold/5 transition group flex flex-col items-center gap-4"
+          data-lang="fr"
+        >
+          <span class="text-4xl">🇫🇷</span>
+          <span class="font-bold tracking-widest uppercase text-xs"
+            >Français</span
+          >
+        </button>
+        <button
+          class="lang-option p-6 border border-navy/10 rounded-[30px] hover:border-gold hover:bg-gold/5 transition group flex flex-col items-center gap-4"
+          data-lang="ar"
+        >
+          <span class="text-4xl">🇲🇦</span>
+          <span class="font-bold tracking-widest uppercase text-xs"
+            >العربية</span
+          >
+        </button>
+        <button
+          class="lang-option p-6 border border-navy/10 rounded-[30px] hover:border-gold hover:bg-gold/5 transition group flex flex-col items-center gap-4"
+          data-lang="es"
+        >
+          <span class="text-4xl">🇪🇸</span>
+          <span class="font-bold tracking-widest uppercase text-xs"
+            >Español</span
+          >
+        </button>
+        <button
+          class="lang-option p-6 border border-navy/10 rounded-[30px] hover:border-gold hover:bg-gold/5 transition group flex flex-col items-center gap-4"
+          data-lang="nl"
+        >
+          <span class="text-4xl">🇳🇱</span>
+          <span class="font-bold tracking-widest uppercase text-xs"
+            >Nederlands</span
+          >
+        </button>
+        <button
+          class="lang-option p-6 border border-navy/10 rounded-[30px] hover:border-gold hover:bg-gold/5 transition group flex flex-col items-center gap-4"
+          data-lang="ru"
+        >
+          <span class="text-4xl">🇷🇺</span>
+          <span class="font-bold tracking-widest uppercase text-xs"
+            >Русский</span
+          >
+        </button>
+        <button
+          class="lang-option p-6 border border-navy/10 rounded-[30px] hover:border-gold hover:bg-gold/5 transition group flex flex-col items-center gap-4"
+          data-lang="tr"
+        >
+          <span class="text-4xl">🇹🇷</span>
+          <span class="font-bold tracking-widest uppercase text-xs"
+            >Türkçe</span
+          >
+        </button>
+        <button
+          class="lang-option p-6 border border-navy/10 rounded-[30px] hover:border-gold hover:bg-gold/5 transition group flex flex-col items-center gap-4"
+          data-lang="jp"
+        >
+          <span class="text-4xl">🇯🇵</span>
+          <span class="font-bold tracking-widest uppercase text-xs"
+            >日本語</span
+          >
+        </button>
+        <button
+          class="lang-option p-6 border border-navy/10 rounded-[30px] hover:border-gold hover:bg-gold/5 transition group flex flex-col items-center gap-4"
+          data-lang="zh"
+        >
+          <span class="text-4xl">🇨🇳</span>
+          <span class="font-bold tracking-widest uppercase text-xs">中文</span>
+        </button>
+        <button
+          class="lang-option p-6 border border-navy/10 rounded-[30px] hover:border-gold hover:bg-gold/5 transition group flex flex-col items-center gap-4"
+          data-lang="ko"
+        >
+          <span class="text-4xl">🇰🇷</span>
+          <span class="font-bold tracking-widest uppercase text-xs"
+            >한국어</span
+          >
+        </button>
+        <button
+          class="lang-option p-6 border border-navy/10 rounded-[30px] hover:border-gold hover:bg-gold/5 transition group flex flex-col items-center gap-4"
+          data-lang="it"
+        >
+          <span class="text-4xl">🇮🇹</span>
+          <span class="font-bold tracking-widest uppercase text-xs"
+            >Italiano</span
+          >
+        </button>
+        <button
+          class="lang-option p-6 border border-navy/10 rounded-[30px] hover:border-gold hover:bg-gold/5 transition group flex flex-col items-center gap-4"
+          data-lang="hi"
+        >
+          <span class="text-4xl">🇮🇳</span>
+          <span class="font-bold tracking-widest uppercase text-xs"
+            >हिन्दी</span
+          >
+        </button>
+      </div>
+    </div>
+
+    <!-- UI Controls -->
+    <div class="controls-ui">
+      <div class="flex flex-col gap-2 items-start">
+        <!-- Custom Language Toggle -->
+        <div class="relative group" id="langMenuContainer">
+          <button id="langMenuBtn" class="control-btn flex items-center gap-2">
+            <span id="currentFlag">🇬🇧</span>
+            <span id="currentLangName">EN</span>
+          </button>
+          <div
+            id="langDropdown"
+            class="absolute bottom-full left-0 mb-4 bg-white/10 backdrop-blur-xl border border-white/20 rounded-[30px] p-4 hidden grid-cols-3 gap-2 w-[280px] shadow-2xl animate-fade-in"
+          >
+            <!-- Options populated by JS or static as before -->
+            <button
+              class="custom-lang-opt p-2 hover:bg-gold/20 rounded-xl transition flex flex-col items-center gap-1"
+              data-lang="en"
+              data-flag="🇬🇧"
+            >
+              <span class="text-2xl">🇬🇧</span
+              ><span class="text-[10px] font-bold">EN</span>
+            </button>
+            <button
+              class="custom-lang-opt p-2 hover:bg-gold/20 rounded-xl transition flex flex-col items-center gap-1"
+              data-lang="fr"
+              data-flag="🇫🇷"
+            >
+              <span class="text-2xl">🇫🇷</span
+              ><span class="text-[10px] font-bold">FR</span>
+            </button>
+            <button
+              class="custom-lang-opt p-2 hover:bg-gold/20 rounded-xl transition flex flex-col items-center gap-1"
+              data-lang="ar"
+              data-flag="🇲🇦"
+            >
+              <span class="text-2xl">🇲🇦</span
+              ><span class="text-[10px] font-bold">AR</span>
+            </button>
+            <button
+              class="custom-lang-opt p-2 hover:bg-gold/20 rounded-xl transition flex flex-col items-center gap-1"
+              data-lang="es"
+              data-flag="🇪🇸"
+            >
+              <span class="text-2xl">🇪🇸</span
+              ><span class="text-[10px] font-bold">ES</span>
+            </button>
+            <button
+              class="custom-lang-opt p-2 hover:bg-gold/20 rounded-xl transition flex flex-col items-center gap-1"
+              data-lang="nl"
+              data-flag="🇳🇱"
+            >
+              <span class="text-2xl">🇳🇱</span
+              ><span class="text-[10px] font-bold">NL</span>
+            </button>
+            <button
+              class="custom-lang-opt p-2 hover:bg-gold/20 rounded-xl transition flex flex-col items-center gap-1"
+              data-lang="ru"
+              data-flag="🇷🇺"
+            >
+              <span class="text-2xl">🇷🇺</span
+              ><span class="text-[10px] font-bold">RU</span>
+            </button>
+            <button
+              class="custom-lang-opt p-2 hover:bg-gold/20 rounded-xl transition flex flex-col items-center gap-1"
+              data-lang="tr"
+              data-flag="🇹🇷"
+            >
+              <span class="text-2xl">🇹🇷</span
+              ><span class="text-[10px] font-bold">TR</span>
+            </button>
+            <button
+              class="custom-lang-opt p-2 hover:bg-gold/20 rounded-xl transition flex flex-col items-center gap-1"
+              data-lang="jp"
+              data-flag="🇯🇵"
+            >
+              <span class="text-2xl">🇯🇵</span
+              ><span class="text-[10px] font-bold">JP</span>
+            </button>
+            <button
+              class="custom-lang-opt p-2 hover:bg-gold/20 rounded-xl transition flex flex-col items-center gap-1"
+              data-lang="zh"
+              data-flag="🇨🇳"
+            >
+              <span class="text-2xl">🇨🇳</span
+              ><span class="text-[10px] font-bold">ZH</span>
+            </button>
+            <button
+              class="custom-lang-opt p-2 hover:bg-gold/20 rounded-xl transition flex flex-col items-center gap-1"
+              data-lang="ko"
+              data-flag="🇰🇷"
+            >
+              <span class="text-2xl">🇰🇷</span
+              ><span class="text-[10px] font-bold">KO</span>
+            </button>
+            <button
+              class="custom-lang-opt p-2 hover:bg-gold/20 rounded-xl transition flex flex-col items-center gap-1"
+              data-lang="it"
+              data-flag="🇮🇹"
+            >
+              <span class="text-2xl">🇮🇹</span
+              ><span class="text-[10px] font-bold">IT</span>
+            </button>
+            <button
+              class="custom-lang-opt p-2 hover:bg-gold/20 rounded-xl transition flex flex-col items-center gap-1"
+              data-lang="hi"
+              data-flag="🇮🇳"
+            >
+              <span class="text-2xl">🇮🇳</span
+              ><span class="text-[10px] font-bold">HI</span>
+            </button>
+          </div>
+        </div>
+        <button id="themeToggle" class="control-btn">Dark Mode</button>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav
+      class="fixed top-0 left-0 w-full z-50 p-6 md:p-8 flex justify-between items-center max-w-7xl mx-auto left-1/2 -translate-x-1/2"
+    >
+      <div
+        class="text-2xl md:text-3xl font-bold tracking-widest uppercase"
+        data-i18n="logo"
+      >
+        Taghazout
+      </div>
+
+      <!-- Desktop Nav -->
+      <div
+        class="nav-desktop hidden md:flex space-x-12 font-medium text-lg items-center rtl:space-x-reverse"
+      >
+        <a
+          href="#"
+          class="nav-link hover:text-[#C5A059] transition uppercase tracking-widest text-sm"
+          data-i18n="nav-home"
+          >Home</a
+        >
+        <a
+          href="#"
+          class="nav-link hover:text-[#C5A059] transition uppercase tracking-widest text-sm"
+          data-i18n="nav-about"
+          >About</a
+        >
+        <a
+          href="#"
+          class="nav-link hover:text-[#C5A059] transition uppercase tracking-widest text-sm"
+          data-i18n="nav-experience"
+          >Experience</a
+        >
+        <button
+          class="bookBtn btn-luxury px-8 py-2 uppercase font-medium text-sm"
+          data-i18n="nav-book"
+        >
+          Reservations
+        </button>
+      </div>
+
+      <!-- Mobile Menu Btn -->
+      <button id="mobileMenuBtn" class="md:hidden text-2xl">☰</button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div
+      id="mobileMenu"
+      class="fixed inset-0 z-[100] bg-[var(--bg)] hidden flex-col items-center justify-center gap-8 p-10 transition-all duration-500 opacity-0"
+    >
+      <button id="closeMobileMenu" class="absolute top-8 right-8 text-3xl">
+        ✕
+      </button>
+      <a
+        href="#"
+        class="nav-link-mobile text-3xl uppercase tracking-widest"
+        data-i18n="nav-home"
+        >Home</a
+      >
+      <a
+        href="#"
+        class="nav-link-mobile text-3xl uppercase tracking-widest"
+        data-i18n="nav-about"
+        >About</a
+      >
+      <a
+        href="#"
+        class="nav-link-mobile text-3xl uppercase tracking-widest"
+        data-i18n="nav-experience"
+        >Experience</a
+      >
+      <button
+        class="bookBtn btn-luxury px-12 py-4 uppercase font-bold text-lg"
+        data-i18n="nav-book"
+      >
+        Reservations
+      </button>
+    </div>
+
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        <!-- 1. Hero -->
+        <section class="swiper-slide flex items-center justify-between px-20">
+          <div class="w-1/2 rtl:text-right">
+            <h1 class="text-8xl mb-6 leading-tight" data-i18n="hero-title">
+              Catch the <br /><span class="italic gold-accent">Perfect</span>
+              Wave
+            </h1>
+            <p
+              class="text-xl mb-10 opacity-70 font-light max-w-md"
+              data-i18n="hero-desc"
+            >
+              Luxury surf retreats in the heart of Morocco. Find your flow where
+              the desert meets the ocean.
+            </p>
+            <button
+              id="startBtn"
+              class="bg-[#003366] text-white px-12 py-5 rounded-full font-bold uppercase hover:bg-[#C5A059] transition shadow-xl"
+              data-i18n="hero-btn"
+            >
+              Start Your Journey
+            </button>
+          </div>
+          <div class="w-1/3">
+            <img src="assets/hero33.png" alt="Surf" class="floating" />
+          </div>
+        </section>
+
+        <!-- 2. History & Heritage -->
+        <section
+          class="swiper-slide flex items-center justify-center bg-[#FDFBF7]"
+        >
+          <div
+            class="max-w-7xl w-full px-6 md:px-20 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center"
+          >
+            <div class="active-fade opacity-0 translate-y-10 rtl:text-right">
+              <span
+                class="gold-accent uppercase tracking-[0.3em] text-sm mb-4 block"
+                data-i18n="history-tag"
+                >The Legend</span
+              >
+              <h2
+                class="text-6xl md:text-7xl mb-8 leading-none"
+                data-i18n="history-title"
+              >
+                A Berber <br /><span class="italic gold-accent">Legacy</span>
+              </h2>
+              <div
+                class="space-y-6 text-lg md:text-xl opacity-80 font-light leading-relaxed"
+              >
+                <p data-i18n="history-p1">
+                  Once a quiet Berber fishing village, Taghazout has long been a
+                  place of sanctuary. According to legend, the village was a
+                  neutral ground where local tribes would meet in peace.
+                </p>
+                <p data-i18n="history-p2">
+                  In the 1960s, the world discovered its legendary points.
+                  Today, it stands as the crown jewel of Moroccan surfing, where
+                  ancient traditions meet the modern pursuit of the perfect
+                  wave.
+                </p>
+              </div>
+            </div>
+            <div class="relative active-fade opacity-0 translate-y-10 delay-300 max-w-md md:ml-auto">
+                <div class="aspect-[4/5] bg-navy/5 rounded-[40px] overflow-hidden border-8 border-white shadow-2xl relative group">
+                <img
+                  src="assets/taghazout_surf.jpg"
+                  alt="Taghazout Surf"
+                  class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-navy/10 group-hover:bg-transparent transition-colors duration-500"
+                ></div>
+              </div>
+              <div
+                class="absolute -bottom-10 -right-10 bg-gold p-8 rounded-full text-white w-40 h-40 flex items-center justify-center text-center leading-tight font-bold uppercase tracking-widest text-xs rotate-12 shadow-xl"
+              >
+                Est. <br />
+                Centuries <br />
+                Ago
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. About -->
+        <section
+          class="swiper-slide flex items-center justify-center bg-black/5"
+        >
+          <div class="max-w-4xl text-center px-6">
+            <span
+              class="gold-accent uppercase tracking-[0.3em] text-sm mb-4 block"
+              data-i18n="about-tag"
+              >Since 1998</span
+            >
+            <h2 class="text-8xl mb-10" data-i18n="about-title">
+              Soulful Living
+            </h2>
+            <p
+              class="text-3xl opacity-80 leading-relaxed font-light"
+              data-i18n="about-desc"
+            >
+              "We believe the best surfer is the one having the most fun, and
+              the best life is the one lived in balance."
+            </p>
+            <div class="mt-12 h-20 w-[1px] bg-[#C5A059] mx-auto"></div>
+          </div>
+        </section>
+
+        <!-- 3. Surf -->
+        <section class="swiper-slide flex items-center justify-center">
+          <div
+            class="flex items-center gap-24 max-w-7xl px-6 rtl:flex-row-reverse"
+          >
+            <div
+              class="w-5/12 active-fade opacity-0 translate-y-10 rtl:text-right"
+            >
+              <span
+                class="gold-accent uppercase tracking-widest text-sm mb-4 block"
+                data-i18n="surf-tag"
+                >The Sport</span
+              >
+              <h2 class="text-7xl mb-8 leading-none" data-i18n="surf-title">
+                Master the <br /><span class="italic gold-accent"
+                  >Atlantic</span
+                >
+              </h2>
+              <p
+                class="text-xl mb-8 opacity-80 font-light leading-relaxed"
+                data-i18n="surf-desc"
+              >
+                From the legendary Anchor Point to the powerful waves of
+                Boilers, our guides know every secret of the coast. Professional
+                coaching for all levels in a luxury setting.
+              </p>
+
+              <div class="grid grid-cols-2 gap-4 mb-10 rtl:text-right">
+                <div class="flex items-center gap-3 opacity-60">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span>
+                  <span class="uppercase tracking-widest text-xs"
+                    >Anchor Point</span
+                  >
+                </div>
+                <div class="flex items-center gap-3 opacity-60">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span>
+                  <span class="uppercase tracking-widest text-xs"
+                    >Killer Point</span
+                  >
+                </div>
+                <div class="flex items-center gap-3 opacity-60">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span>
+                  <span class="uppercase tracking-widest text-xs">Boilers</span>
+                </div>
+                <div class="flex items-center gap-3 opacity-60">
+                  <span class="w-2 h-2 rounded-full bg-gold"></span>
+                  <span class="uppercase tracking-widest text-xs"
+                    >Panoramas</span
+                  >
+                </div>
+              </div>
+
+              <button
+                class="bookBtn btn-luxury px-10 py-3 uppercase font-bold text-lg"
+                data-i18n="surf-btn"
+              >
+                Inquire Now
+              </button>
+            </div>
+            <div class="w-6/12 active-fade opacity-0 translate-y-10">
+              <img
+                src="assets/lesson.png"
+                alt="Surf"
+                class="floating scale-110"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Yoga -->
+        <section
+          class="swiper-slide flex items-center justify-center bg-[#003366] text-white"
+        >
+          <div
+            class="flex flex-row-reverse items-center gap-24 max-w-7xl px-6 rtl:flex-row"
+          >
+            <div
+              class="w-5/12 active-fade opacity-0 translate-y-10 rtl:text-right"
+            >
+              <span
+                class="text-[#C5A059] uppercase tracking-widest text-sm mb-4 block"
+                data-i18n="yoga-tag"
+                >The Spirit</span
+              >
+              <h2 class="text-7xl mb-8 leading-none" data-i18n="yoga-title">
+                Inner <br /><span class="italic text-[#C5A059]">Sanctuary</span>
+              </h2>
+              <p
+                class="text-xl mb-8 opacity-70 font-light leading-relaxed"
+                data-i18n="yoga-desc"
+              >
+                Morning vinyasa with the sound of the waves. Reconnect with your
+                body and mind on our panoramic rooftop deck.
+              </p>
+              <button
+                class="bookBtn border-[#C5A059] text-[#C5A059] hover:bg-[#C5A059] hover:text-white border px-10 py-3 uppercase font-bold text-lg transition-all duration-500"
+                data-i18n="yoga-btn"
+              >
+                View Schedule
+              </button>
+            </div>
+            <div class="w-6/12 active-fade opacity-0 translate-y-10">
+              <img
+                src="assets/yoga.png"
+                alt="Yoga"
+                class="floating drop-shadow-2xl"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Journal & Forecast -->
+        <section class="swiper-slide flex items-center justify-center">
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 gap-32 max-w-7xl w-full px-20 rtl:text-right"
+          >
+            <div>
+              <h2
+                class="text-5xl mb-12 flex items-center gap-4 rtl:flex-row-reverse"
+                data-i18n="journal-title"
+              >
+                The Journal <span class="h-[1px] flex-grow bg-navy/10"></span>
+              </h2>
+              <div class="journal-card group cursor-pointer">
+                <span class="text-xs gold-accent uppercase">June 12, 2026</span>
+                <h3
+                  class="text-2xl group-hover:gold-accent transition"
+                  data-i18n="journal-1"
+                >
+                  Morning at Anchor Point
+                </h3>
+              </div>
+              <div class="journal-card group cursor-pointer">
+                <span class="text-xs gold-accent uppercase">June 10, 2026</span>
+                <h3
+                  class="text-2xl group-hover:gold-accent transition"
+                  data-i18n="journal-2"
+                >
+                  The Art of Sunset Yoga
+                </h3>
+              </div>
+              <div class="journal-card group cursor-pointer">
+                <span class="text-xs gold-accent uppercase">June 08, 2026</span>
+                <h3
+                  class="text-2xl group-hover:gold-accent transition"
+                  data-i18n="journal-3"
+                >
+                  Moroccan Tea Rituals
+                </h3>
+              </div>
+            </div>
+            <div
+              class="bg-navy text-white p-16 rounded-[40px] relative overflow-hidden"
+            >
+              <div class="relative z-10">
+                <h2
+                  class="text-5xl mb-8 gold-accent"
+                  data-i18n="forecast-title"
+                >
+                  Ocean Forecast
+                </h2>
+                <div
+                  class="flex justify-between items-end mb-12 rtl:flex-row-reverse"
+                >
+                  <div>
+                    <p class="text-6xl mb-2">2.4m</p>
+                    <p
+                      class="opacity-50 uppercase tracking-widest text-xs"
+                      data-i18n="forecast-swell"
+                    >
+                      Swell Height
+                    </p>
+                  </div>
+                  <div class="text-right rtl:text-left">
+                    <p class="text-2xl" data-i18n="forecast-wind">Offshore</p>
+                    <p
+                      class="opacity-50 uppercase tracking-widest text-xs"
+                      data-i18n="forecast-cond"
+                    >
+                      Wind Condition
+                    </p>
+                  </div>
+                </div>
+                <button
+                  id="forecastBtn"
+                  class="w-full py-4 border border-[#C5A059] text-[#C5A059] hover:bg-[#C5A059] hover:text-white transition uppercase font-bold tracking-widest"
+                  data-i18n="forecast-btn"
+                >
+                  Full Surf Report
+                </button>
+              </div>
+              <div
+                class="absolute -bottom-20 -right-20 w-80 h-80 bg-[#C5A059]/10 rounded-full blur-3xl"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Location Map -->
+        <section
+          class="swiper-slide flex items-center justify-start relative overflow-hidden"
+        >
+          <!-- Map Background -->
+          <div class="absolute inset-0 z-0 hidden md:block">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13745.35824564263!2d-9.7180436!3d30.542845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xdb3b0ae8123285f%3A0x6700c2f216507727!2sTaghazout!5e0!3m2!1sen!2sma!4v1718285000000!5m2!1sen!2sma"
+              width="100%"
+              height="100%"
+              style="
+                border: 0;
+                filter: grayscale(0.3) contrast(1.1) brightness(0.9);
+              "
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            >
+            </iframe>
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-[var(--bg)] via-[var(--bg)]/60 to-transparent rtl:bg-gradient-to-l pointer-events-none"
+            ></div>
+          </div>
+
+          <!-- Content Card -->
+          <div
+            class="relative z-10 max-w-xl ml-4 md:ml-20 rtl:ml-0 rtl:mr-4 md:rtl:mr-20 p-8 md:p-12 glass rounded-[30px] md:rounded-[40px] border border-white/20 active-fade opacity-0 translate-y-10 rtl:text-right shadow-2xl"
+          >
+            <span
+              class="gold-accent uppercase tracking-widest text-sm mb-4 block"
+              data-i18n="map-tag"
+              >The Haven</span
+            >
+            <h2
+              class="text-4xl md:text-7xl mb-8 leading-none"
+              data-i18n="map-title"
+            >
+              Find Your Way
+            </h2>
+
+            <!-- Mobile Map Placeholder -->
+            <div
+              class="md:hidden w-full h-[200px] bg-navy/10 rounded-2xl mb-6 flex items-center justify-center border border-navy/5"
+            >
+              <span class="gold-accent italic opacity-60"
+                >Interactive map available on desktop</span
+              >
+            </div>
+
+            <p
+              class="text-base md:text-xl mb-10 opacity-70 font-light leading-relaxed"
+              data-i18n="map-desc"
+            >
+              Located in the picturesque fishing village of Taghazout, our
+              sanctuary is just 40 minutes from Agadir Airport. Follow the
+              coastline to where time slows down.
+            </p>
+            <a
+              href="https://maps.app.goo.gl/NHtVCKFNZtXHzXRf8"
+              target="_blank"
+              class="btn-luxury inline-block px-12 py-4 uppercase font-bold tracking-widest text-sm"
+              data-i18n="map-btn"
+              >Open in Google Maps</a
+            >
+          </div>
+        </section>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div
+      id="bookingModal"
+      class="fixed inset-0 z-[200] hidden items-center justify-center p-6"
+    >
+      <div
+        class="absolute inset-0 bg-navy/40 backdrop-blur-sm"
+        id="modalOverlay"
+      ></div>
+      <div
+        class="glass max-w-2xl w-full p-8 md:p-12 rounded-[30px] md:rounded-[40px] relative z-10 border border-white/20 shadow-2xl rtl:text-right"
+      >
+        <button
+          id="closeModal"
+          class="absolute top-8 right-8 text-2xl hover:rotate-90 transition-transform rtl:left-8 rtl:right-auto"
+        >
+          ✕
+        </button>
+        <h2 class="text-4xl md:text-5xl mb-8" data-i18n="modal-title">
+          Reservations
+        </h2>
+        <form class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label
+                class="block text-xs uppercase tracking-widest mb-2 opacity-50"
+                data-i18n="modal-name"
+                >Full Name</label
+              >
+              <input
+                type="text"
+                class="w-full bg-transparent border-b border-navy/20 py-2 focus:border-gold outline-none transition"
+                placeholder="John Doe"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-xs uppercase tracking-widest mb-2 opacity-50"
+                data-i18n="modal-email"
+                >Email</label
+              >
+              <input
+                type="email"
+                class="w-full bg-transparent border-b border-navy/20 py-2 focus:border-gold outline-none transition"
+                placeholder="john@example.com"
+              />
+            </div>
+          </div>
+          <div>
+            <label
+              class="block text-xs uppercase tracking-widest mb-2 opacity-50"
+              data-i18n="modal-exp"
+              >Select Experience</label
+            >
+            <select
+              class="w-full bg-transparent border-b border-navy/20 py-2 focus:border-gold outline-none transition cursor-pointer rtl:text-right"
+            >
+              <option data-i18n="exp-1">Surf & Yoga Retreat</option>
+              <option data-i18n="exp-2">Advanced Surf Clinic</option>
+              <option data-i18n="exp-3">Custom Luxury Package</option>
+            </select>
+          </div>
+          <button
+            class="w-full bg-navy text-white py-4 rounded-full font-bold uppercase hover:bg-gold transition mt-8"
+            data-i18n="modal-btn"
+          >
+            Request Booking
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
